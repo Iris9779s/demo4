@@ -1,0 +1,205 @@
+/* --- BIẾN TOÀN CỤC & THIẾT LẬP NỀN --- */
+:root {
+    --noir-black: #050505;
+    --warm-gold: #a8904d;
+    --text-gray: #d1d1d1;
+    --piece-size: 80px; /* Mặc định cho Desktop */
+    --transition-speed: 1s;
+    --accent-red: #c0392b;
+}
+
+body, html {
+    margin: 0; padding: 0;
+    background-color: var(--noir-black);
+    color: var(--text-gray);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden; height: 100vh;
+    /* Ngăn chặn các hành động mặc định trên Mobile gây lag */
+    touch-action: none;
+    user-select: none;
+}
+
+.hidden { display: none !important; }
+
+/* --- MÀN HÌNH KHỞI ĐẦU & CHỌN NHÂN VẬT --- */
+#start-screen, #char-selection {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: var(--warm-gold);
+    letter-spacing: 15px; margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(168, 144, 77, 0.4);
+}
+
+.subtitle {
+    font-style: italic; color: #888;
+    margin-bottom: 40px; max-width: 600px; line-height: 1.6;
+}
+
+.char-container {
+    display: flex; gap: 30px; margin-top: 20px;
+}
+
+.char-card {
+    border: 1px solid #333; padding: 40px 20px; width: 220px;
+    cursor: pointer; transition: all 0.4s ease;
+    background: rgba(255,255,255,0.02);
+    border-radius: 2px;
+}
+
+.char-card:hover {
+    border-color: var(--warm-gold);
+    background: rgba(168, 144, 77, 0.05);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.char-card h3 { 
+    color: var(--warm-gold); letter-spacing: 3px; margin-bottom: 15px;
+}
+
+/* --- KHÔNG GIAN TRẢI NGHIỆM --- */
+#game-viewport {
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: center;
+    position: relative;
+    background-size: cover; background-position: center;
+    transition: background var(--transition-speed) ease;
+}
+
+.dust-overlay {
+    position: absolute; inset: 0;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.15; pointer-events: none; z-index: 5;
+    animation: drift 60s linear infinite;
+}
+
+@keyframes drift {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+/* --- HỘP THOẠI --- */
+#dialogue-container {
+    width: 90%; max-width: 700px; margin-bottom: 5vh; z-index: 10;
+    background: rgba(5, 5, 5, 0.95); 
+    padding: 35px; border-radius: 2px;
+    border-left: 3px solid var(--warm-gold);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+#name-tag {
+    color: var(--warm-gold); font-weight: 700;
+    margin-bottom: 15px; letter-spacing: 4px;
+    font-size: 0.9rem; text-transform: uppercase;
+}
+
+#text-content {
+    font-size: 1.1rem; line-height: 1.8; min-height: 3em;
+    color: #eee;
+}
+
+#choices-area { margin-top: 25px; display: flex; flex-direction: column; gap: 10px; }
+
+button {
+    background: none; border: 1px solid #333;
+    color: var(--text-gray); padding: 12px 20px;
+    cursor: pointer; text-align: left;
+    transition: 0.3s; font-family: inherit;
+}
+
+button:hover {
+    border-color: var(--warm-gold); color: var(--warm-gold);
+    background: rgba(168, 144, 77, 0.1);
+}
+
+#btn-start-game {
+    font-size: 1rem; padding: 15px 40px;
+    border-color: var(--warm-gold); color: var(--warm-gold);
+    letter-spacing: 5px;
+}
+
+/* --- HỆ THỐNG JIGSAW (MOBILE FRIENDLY) --- */
+#puzzle-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.98);
+    z-index: 1000; display: flex; align-items: center; justify-content: center;
+}
+
+.puzzle-wrapper {
+    display: flex; flex-direction: column; align-items: center; width: 100%;
+}
+
+.puzzle-title {
+    color: var(--warm-gold); letter-spacing: 5px; margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.puzzle-container {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+
+.board {
+    display: grid; background: #111;
+    border: 5px solid #1a1a1a;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    touch-action: none;
+}
+
+.slot {
+    width: var(--piece-size); height: var(--piece-size);
+    border: 0.5px solid rgba(255,255,255,0.03);
+}
+
+.bin {
+    width: 90vw; max-width: 500px; height: 100px;
+    background: rgba(255,255,255,0.02);
+    display: flex; overflow-x: auto; gap: 15px; padding: 10px;
+    align-items: center; border-radius: 4px;
+}
+
+.piece {
+    width: var(--piece-size); height: var(--piece-size);
+    flex-shrink: 0; cursor: grab;
+    background-repeat: no-repeat;
+    touch-action: none; /* Ngăn chặn cuộn trang khi đang kéo */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.piece:active { cursor: grabbing; transform: scale(1.1); z-index: 100; }
+
+.puzzle-reset-btn {
+    border-color: var(--accent-red); color: var(--accent-red);
+    font-size: 0.8rem; margin-top: 10px; text-align: center;
+}
+
+#message {
+    color: #2ecc71; font-weight: 600; height: 20px; margin: 10px 0;
+}
+
+/* --- TỐI ƯU HÓA MOBILE (BREAKPOINTS) --- */
+@media (max-width: 768px) {
+    :root { --piece-size: 65px; }
+    
+    h1 { font-size: 2.5rem; letter-spacing: 8px; }
+    
+    .char-container { flex-direction: column; gap: 15px; }
+    
+    .char-card { width: 80vw; padding: 20px; }
+    
+    #dialogue-container { padding: 20px; width: 85%; }
+    
+    #text-content { font-size: 1rem; }
+}
+
+/* Hiệu ứng mờ dần khi chuyển cảnh */
+.fade-out {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
